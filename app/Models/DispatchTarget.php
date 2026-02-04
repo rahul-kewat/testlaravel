@@ -12,5 +12,6 @@ class DispatchTarget extends Model
         'tenant_id',
         'target_id',
         'last_applied_sequence',
+        'last_hash'
     ];
 }

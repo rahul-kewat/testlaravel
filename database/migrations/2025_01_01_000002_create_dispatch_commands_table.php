@@ -16,15 +16,24 @@ return new class extends Migration
 
             $table->uuid('command_id')->index();
 
+            $table->uuid('trace_id')->index(); // uuid per request
+
             $table->unsignedBigInteger('sequence')->index();
-            $table->string('type')->index();
+            $table->string('type')->index(); // e.g., 'ARM', 'DISARM', 'STOP'
 
             $table->timestamp('issued_at')->nullable();
-            $table->json('payload')->nullable();
+            $table->json('payload')->nullable(); // JSON payload
 
-            $table->string('decision')->nullable();
+            $table->string('decision')->nullable(); // e.g., 'APPLIED', 'DUPLICATE', 'IGNORED_OUT_OF_ORDER'
+
+            $table->string('request_hash', 64)->index();
+            $table->string('previous_hash', 64)->index();
+            $table->string('hash', 64)->index();
 
             $table->timestamps();
+
+            $table->unique(['tenant_id', 'target_id', 'command_id']);
+            $table->index(['tenant_id', 'target_id', 'command_id']);
         });
     }
 

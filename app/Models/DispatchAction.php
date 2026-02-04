@@ -15,5 +15,6 @@ class DispatchAction extends Model
         'type',
         'sequence',
         'trace_id',
+        'executed_at'
     ];
 }

@@ -20,7 +20,11 @@ return new class extends Migration
 
             $table->uuid('trace_id')->nullable()->index();
 
+            $table->timestamp('executed_at')->nullable();
+
             $table->timestamps();
+
+            $table->unique(['tenant_id', 'target_id', 'command_id']);
         });
     }
 
